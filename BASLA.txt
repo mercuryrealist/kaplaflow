@@ -1,9 +1,0 @@
-KaplaFlow v0.4 - GitHub aktarimi (duzeltilmis)
-1. ZIP dosyasinin tamamini yeni bir klasore cikartin.
-2. Git for Windows ve Python 3 kurulu olmali.
-3. GitHub-Yukle.cmd dosyasina cift tiklayin. GitHub giris penceresi acilirsa yetkilendirin.
-4. Dosya listesi gorundugunde Y yazin. Git commit kimligi istenirse girin.
-5. BASARILI mesajinda GitHub main dalinin commit SHA degeri dogrulanir.
-Hata olursa terminal acik kalir; GitHub-Yukleme.log dosyasini inceleyin. Paylasmadan once kisisel bilgileri kontrol edin. Tekrar calistirmak guvenlidir; her deneme yeni bir klon olusturur. Farkli uzak dosyalarin uzerine yazmaz. Force push veya silme yoktur.
-GitHub: https://github.com/mercuryrealist/kaplaflow
-Cloudflare Pages: Git repository import, main branch, framework None, build command exit 0, output directory site. Ucretli plan secmeyin. Gercek veri toplamadan once Turnstile ve Supabase yonlendirme ayarlarini tamamlayin.
