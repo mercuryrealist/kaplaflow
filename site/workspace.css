@@ -1,0 +1,72 @@
+/* KaplaFlow Noir 1.4 — compact, accessible workspace */
+:root{color-scheme:dark;--focus-ring:#e0bf85}
+:where(button,a,input,textarea,select,summary,[tabindex]):focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+:where(button,input,select,textarea):disabled{cursor:not-allowed}
+button:disabled{opacity:.52}
+input,select,textarea{min-width:0;max-width:100%}
+textarea{resize:vertical}
+.shell .main{min-width:0;max-width:1480px}
+.shell .side{height:100svh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;gap:16px;padding-bottom:18px}
+.shell .side-brand,.shell .workspace,.shell .sidefoot{flex-shrink:0}
+.shell .side nav{display:flex;flex-direction:column;gap:12px;flex:1 0 auto;min-width:0;overflow:visible}
+.workspace-nav-caption{padding:0 10px 6px;color:#9e9689;font-size:10px;letter-spacing:.1em;font-weight:700}
+.workspace-nav-items{display:grid;gap:3px}
+.shell .side nav button{width:100%;min-width:0;min-height:40px;margin:0;padding:8px 10px;white-space:normal;line-height:1.35;align-items:center;border-radius:8px;font-size:12px}
+.shell .side nav button span{min-width:0;overflow-wrap:anywhere}
+.shell .side nav button .ui-icon{flex:none;width:17px;height:17px}
+.workspace-menu{display:none!important}
+.workspace-release{font-size:10px;letter-spacing:.05em;border:1px solid #463d31;background:#191713;padding:4px 7px;border-radius:5px;color:#cdb58b;white-space:nowrap}
+.panel-top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.shell .panel-head h1{font-size:clamp(24px,3.2vw,38px);overflow-wrap:anywhere;line-height:1.15}
+.shell .panel-head p{line-height:1.6}
+.shell .workspace h3{overflow-wrap:anywhere}
+.shell .card{min-width:0}
+.shell .ops-actions{flex-wrap:wrap}
+.shell .ops-actions button,.shell .ops-actions a{white-space:normal;max-width:100%}
+.shell .section-heading{flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:860px){
+ .shell .side{height:auto;overflow:visible;gap:10px;padding:14px 16px;position:static}
+ .shell .side-brand{display:flex;align-items:center}
+ .shell .workspace{padding:9px 11px}
+ .workspace-menu{display:flex!important;align-items:center;justify-content:flex-start;gap:10px;text-align:left;min-height:44px;width:100%;background:#141619;border:1px solid #39352f;padding:10px 12px}
+ .workspace-menu .ui-icon{width:19px;height:19px;color:#d6b57d;flex:none}
+ .workspace-menu>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+ .workspace-menu-hint{font-size:11px;color:#cdb58b;flex:none}
+ .shell .side nav{display:none;gap:12px}
+ .shell .side nav.expanded{display:flex}
+ .workspace-nav-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .shell .side nav button{min-height:44px;padding:9px;font-size:12px;background:#111315;border:1px solid #23262a}
+ .shell .side nav button.active{border-color:#a88c5d;background:#241f18}
+ .shell .main{padding:0 15px 30px}
+ .shell .panel-top{margin-bottom:20px;padding:13px 0;gap:8px;flex-wrap:wrap}
+ .shell .panel-head{margin-bottom:18px;gap:13px}
+ .shell .panel-head>div{min-width:0}
+ .shell .panel-head>button{min-height:42px}
+}
+@media(max-width:600px){
+ .shell .card{padding:14px}
+ .shell .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .shell .metric-card{min-height:112px;padding:12px}
+ .shell .metric-card .metric{font-size:clamp(19px,5vw,27px);letter-spacing:-.7px}
+ .shell .metric-head{font-size:11px;gap:5px}
+ .shell .metric-head .ui-icon{width:17px;height:17px;flex:none}
+ .shell .metric-card small{font-size:11px}
+ .shell .statusline{grid-template-columns:93px minmax(0,1fr) 24px;gap:7px;font-size:11px}
+ .shell .lead-responsive{border:0;background:transparent;overflow:visible}
+ .lead-responsive table,.lead-responsive tbody,.lead-responsive tr,.lead-responsive td{display:block;width:100%;white-space:normal}
+ .lead-responsive thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .lead-responsive tbody{display:grid;gap:10px}
+ .lead-responsive tr{background:#111315;border:1px solid #2d3034;border-radius:9px;padding:9px 11px}
+ .lead-responsive td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #24272b;text-align:right;font-size:12px;overflow-wrap:anywhere;min-width:0}
+ .lead-responsive td:before{content:attr(data-label);font-size:10px;color:#a69e92;flex:0 0 86px;text-align:left}
+ .lead-responsive td:first-child{display:block;text-align:left;line-height:1.5}
+ .lead-responsive td:first-child:before{display:block;margin-bottom:4px}
+ .lead-responsive td:last-child{border:0}
+ .lead-responsive td button{min-height:42px}
+ .shell input:not([type=checkbox]):not([type=radio]),.shell select,.shell textarea{font-size:16px}
+ .shell .ops-actions button,.shell .ops-actions a{min-height:42px}
+ .public-portfolio .portfolio-pair figcaption{font-size:9px}
+}
+@media(max-width:360px){.shell .cards{grid-template-columns:1fr}.workspace-nav-items{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
