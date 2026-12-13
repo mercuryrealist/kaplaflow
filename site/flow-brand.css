@@ -1,0 +1,49 @@
+/* Shared Flow logo. Preserve the original yellow emblem; render the dark wordmark in ivory. */
+.flow-brand{display:inline-flex;align-items:center;position:relative;flex:0 0 auto;width:136px;max-width:100%;aspect-ratio:340/107;line-height:1;text-decoration:none;vertical-align:middle;isolation:isolate}
+.flow-brand>img{display:block;width:100%;height:auto;max-width:none;object-fit:contain}
+.flow-brand>img.flow-wordmark{position:absolute;inset:0;width:100%;height:100%;filter:brightness(0) invert(94%);clip-path:inset(0 0 0 34%);pointer-events:none}
+.flow-brand--small{width:88px}
+.flow-brand--panel{width:94px}
+.access-brand,.side-brand,.mobile-brand{min-width:0}
+.side-brand .flow-brand{width:142px}
+.quote-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.quote-nav>.flow-brand{width:136px;flex-shrink:0}
+.quote-nav>a:not(.flow-brand){display:inline-flex;align-items:center;gap:6px;line-height:1.4;white-space:nowrap}
+.directory .quote-nav{min-height:64px}
+@media(max-width:480px){.flow-brand,.quote-nav>.flow-brand{width:115px}.flow-brand--small{width:76px}.flow-brand--panel{width:82px}.quote-nav{flex-direction:row;align-items:center;gap:12px}.quote-nav>a:not(.flow-brand){font-size:12px}.access-brand{flex-wrap:wrap}}
+/* Marketing page: Noir palette shared with the operational interface. */
+.landing-noir{--ink:#f4efe6;--muted:#b5afa5;--line:#292b2e;--yellow:#d6b57d;color:var(--ink);background:#09090a;min-height:100vh;font-family:Inter,"Segoe UI",Arial,sans-serif}
+html:has(.landing-noir){background:#09090a;color-scheme:dark}
+.landing-noir .header{background:#0c0d0f;border-color:var(--line)}
+.landing-noir .header .wrap{min-height:80px}
+.landing-noir .nav{color:#e0d9ce}
+.landing-noir .login{border-color:#484039;color:#e3c58e}
+.landing-noir .login:hover{background:#1b1a17}
+.landing-noir .hero{padding-top:84px;padding-bottom:78px}
+.landing-noir .hero h1{color:#f4efe6;letter-spacing:-.055em}
+.landing-noir .eyebrow{color:#c8a96a}
+.landing-noir .eyebrow:before{background:#c8a96a}
+.landing-noir .cta{background:#d6b57d;border-color:#d6b57d;color:#141414}
+.landing-noir .cta:hover{background:#e5c78e;border-color:#e5c78e}
+.landing-noir .hero-note,.landing-noir .caption,.landing-noir .steps p{color:var(--muted)}
+.landing-noir .panel{background:#131416;border-color:#34363a}
+.landing-noir .panel-top{background:#0f1012;border-color:#292b2e}
+.landing-noir .panel-nav{background:#101113;border-color:#292b2e}
+.landing-noir .panel-nav .selected{background:#272319;border-color:#c8a96a;color:#f4efe6}
+.landing-noir .request-head{background:#1d2024;color:#c4bdb1}
+.landing-noir .search-demo,.landing-noir .request-row{border-color:#303338}
+.landing-noir .caption a,.landing-noir .form-link{color:#e2c38b}
+.landing-noir .steps li{border-top-color:#3a3a39}
+.landing-noir .step-no{color:#d6b57d;border-bottom-color:#c8a96a}
+.landing-noir .form-preview{background:#131416;border-color:#303236}
+.landing-noir .form-preview header{border-color:#303236}
+.landing-noir .form-preview header span,.landing-noir .field span{color:#b5afa5}
+.landing-noir .form-title{color:#f4efe6}
+.landing-noir .field div{background:#101113;color:#e5ded3;border-color:#34363a}
+.landing-noir .footer{background:#0c0d0f;border-color:#292b2e}
+.landing-noir .footer a{color:#b5afa5}
+.landing-noir .footer a:hover{color:#f4efe6}
+.landing-noir .footer-brand .flow-brand{width:88px}
+.landing-noir a:focus-visible{outline-color:#d6b57d}
+@media(max-width:1000px){.landing-noir .hero{padding-top:58px;padding-bottom:58px}}
+@media(max-width:760px){.landing-noir .header .wrap{min-height:70px}.landing-noir .hero{padding:35px 0 40px}.landing-noir .header .flow-brand{width:115px}.landing-noir .footer-brand .flow-brand{width:76px}}
