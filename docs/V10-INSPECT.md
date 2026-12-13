@@ -1,0 +1,8 @@
+# Flow Inspect v1.0
+Production migration kf_v10_inspections applied. Do not rerun on production.
+- Existing lead is the intake's parent. One editable intake record per lead, server-generated creation and update timestamps. Deleting an existing lead with an intake is blocked until the owner explicitly removes the intake and its images.
+- Private JPEG bucket, eight named slots, 2 MiB per object. Browser resizes to 1800px maximum dimension and re-encodes, so originals and EXIF are not retained. No public photo links; preview URLs expire after five minutes. Uploads are not evidence of original capture time. A reload refreshes links.
+- Owner-only access, with the existing lead RLS for intake metadata and user-prefix storage policies. No cross-business sharing. Demo photos stay in memory only. No real customer data in the demo.
+- Print/PDF is a snapshot of saved data, with physical signature lines. It is NOT a digital signature, customer approval or immutable legal evidence. Customer-side approval is not included yet. Save changes before printing.
+- Owner deletes images through Storage API, not SQL; deletion of intake follows photo deletion. Avoid concurrent upload/deletion; administrators should reconcile orphaned files on account deletion or interrupted workflows. Set retention and KVKK procedures before real use. Monitor storage/egress quotas; no paid services enabled.
+- SQL rollback test passed for owner read/write, mileage validation and cross-tenant read/update/delete. Syntax and synthetic page-generation smoke tests passed. Browser, actual storage upload/download, live deployment and print tests still required before real use.
