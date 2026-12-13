@@ -1,0 +1,17 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const env={KF_ALLOWED_ORIGINS:'https://example.invalid',KF_TURNSTILE_SECRET:'mock-only',KF_RATE_SECRET:'mock-only-rate',SUPABASE_SECRET_KEYS:'{"default":"mock-only"}',SUPABASE_URL:'https://backend.example.invalid'};
+let handler;globalThis.Deno={env:{get:k=>env[k]},serve:f=>handler=f};
+let verification=true,dbStatus=201,dbCalls=0,record;
+globalThis.fetch=async(url,opts)=>{if(url.includes('siteverify'))return Response.json({success:verification,action:'kf_quote',hostname:'example.invalid'});dbCalls++;record=JSON.parse(opts.body);return Response.json(dbStatus===429?{message:'RATE_LIMIT'}:{},{status:dbStatus});};
+await import('data:text/javascript;base64,'+Buffer.from(readFileSync(new URL('./index.ts',import.meta.url))).toString('base64'));
+const body={business_id:'a0000000-0000-4000-8000-000000000001',service_id:'a0000000-0000-4000-8000-000000000002',customer_name:'Synthetic Test',vehicle:'Test car',phone:'+90 555 000 00 00',vehicle_type:'suv',note:'',notice_ack:true,token:'mock-token'};
+const request=(origin='https://example.invalid',data=body)=>new Request('https://backend.example.invalid',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(data)});
+assert.equal((await handler(request('https://bad.invalid'))).status,403);
+const secret=env.KF_TURNSTILE_SECRET;delete env.KF_TURNSTILE_SECRET;assert.equal((await handler(request())).status,503);env.KF_TURNSTILE_SECRET=secret;
+assert.equal((await handler(request(undefined,{...body,notice_ack:false}))).status,400);
+verification=false;assert.equal((await handler(request())).status,400);assert.equal(dbCalls,0);verification=true;
+assert.equal((await handler(request())).status,201);assert.equal(record.p_phone,'5550000000');assert.match(record.p_subject,/^[a-f0-9]{64}$/);assert.equal(record.p_type,'suv');
+dbStatus=429;assert.equal((await handler(request())).status,429);
+assert.equal((await handler(request(undefined,{...body,note:'x'.repeat(9000)}))).status,413);
+console.log('PASS: mock edge tests (origin, fail-closed config, validation, CAPTCHA rejection, RPC payload, rate limit response, body cap)');

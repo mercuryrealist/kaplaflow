@@ -1,0 +1,6 @@
+LIVE: project ACTIVE_HEALTHY. Edge Function kf-quote ACTIVE v1.
+LIVE SQL: PASS: direct access blocked, 3 phone/30 studio limit, quote price.
+LIVE SQL: 0 residual leads, rate buckets and synthetic users after rollback.
+Security advisor: 1 informational notice, private rate table RLS enabled without policies, intentionally inaccessible to anon/authenticated; service_role bypasses RLS. Not an all-clear for application security.
+Local: node syntax checks for app.js and edge source passed; mock Edge tests passed for origin, fail-closed config, validation, CAPTCHA rejection, RPC payload, rate limit response, body cap.
+Not tested: actual Cloudflare Turnstile token, real HTTP invocation, auth emails and full browser flow. Playwright browser binary missing. Hosting not deployed. Cloudflare secrets and site key are not configured. No real data or business contact.
