@@ -2,8 +2,12 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self)
 /config.js
   Cache-Control: no-cache
 /pilot.html
   X-Robots-Tag: noindex, nofollow
+
+/review.html
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
