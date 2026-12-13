@@ -1,0 +1,8 @@
+# Flow Recover v1.1
+- Owner-only follow-up fields on existing kf_leads, no new paid services. Production migration kf_v11_recover already applied; do not rerun.
+- Active new/contacted/quoted leads get suggested first follow-up based on creation time (1/2/3 days respectively). Explicit next date wins; after manually logging contact, a blank date means unscheduled. Suggested date is not the actual quote send date.
+- Dashboard sums open leads' final amount when present, otherwise quote_low. It is a potential amount, not actual sales or profit, and multiple enquiries can be for the same customer.
+- Manual recording stores last contact time, result, note, next date; not full conversation history. WhatsApp uses wa.me only after explicit user confirmation of permission, no automatic send, no read/delivery receipts, no background push notifications. Copy also requires confirmation. Demo WhatsApp opening disabled.
+- Contact refusal or explicit opt-out marks a lead blocked and clears its next date. UI also suppresses follow-up and existing lead WhatsApp links for other currently loaded records with the same normalized valid phone. This is not a global consent registry; deleting the blocking record removes that signal. Owners must maintain contact permissions separately and not use this as legal compliance certification.
+- Existing tenant RLS preserved. Owner update, invalid result, blocked-with-due validation, tenant isolation and anonymous note access checks passed in rollback tests; JS syntax and synthetic prioritization/potential totals passed.
+- Browser and Cloudflare live deploy verification pending. No actual customer messages sent or test data intentionally retained.
