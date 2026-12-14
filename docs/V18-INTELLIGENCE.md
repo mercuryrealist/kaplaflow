@@ -1,0 +1,8 @@
+# KaplaFlow v1.8 — Admin Intelligence
+- Existing admin membership and subscription tracking retained. New server RPCs check membership on every call; non-exposed private schema, explicit EXECUTE grants, no direct access to private moderation log.
+- Daily counts for 30 Istanbul calendar days including today; current surviving rows by creation date, not historical event telemetry or unique visitors. Today is partial. CSV exports daily aggregates only, no customer records.
+- Expired and expiring within 7 days pilot/active subscription counts, first 20 sorted by end date, with quick business selection. Alerts refreshed in panel, not email/push notifications. No access blocking or actual billing.
+- Review moderation: pending/approved/hidden filters, 20 per page, existing approved flag and public RLS preserved. Mandatory reason and private decision history; no customer identity fields in list, comment text may contain personal information. Moderate genuine policy violations rather than negative sentiment. No automatic moderation or deletion.
+- Storage counts and known bytes from metadata for inspection/portfolio buckets; unknown sizes flagged. Not uptime, backup, quota or file integrity monitoring.
+- Production migration kf_v18_admin_intelligence applied. SQL rollback QA passed for 30-day series, upcoming expiry, owner/anonymous denial, pending/approve/hide and actual public SELECT visibility, reason validation, audit. JavaScript syntax and chart/escaping rendering smoke tests passed. Live browser and Cloudflare deployment not verified. No paid services added.
+- Deferred: owner data export/backup, support tickets, announcements, billing and access enforcement; existing admin account is unchanged.
