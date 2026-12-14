@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=x=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(x||0), date=x=>new Date(x).toLocaleDateString('tr-TR');
 const statuses={new:'Yeni',contacted:'Görüşüldü',quoted:'Teklif verildi',won:'Kazanıldı',lost:'Kaybedildi'}, types={standard:'Sedan / Hatchback',suv:'SUV / Crossover',large:'Büyük SUV / Ticari'}, mult={standard:1,suv:1.2,large:1.35};
-const config=window.KF_CONFIG||{}, slugParam=new URLSearchParams(location.search).get('studio');let live=new URLSearchParams(location.search).get('demo')!=='frt',db,user,business,services=[],leads=[],publicBusiness,publicServices=[],page='overview',filter='all',search='',mode='login',demo;
+const config=window.KF_CONFIG||{}, slugParam=new URLSearchParams(location.search).get('studio');let live=new URLSearchParams(location.search).get('demo')!=='frt',db,user,business,services=[],leads=[],publicBusiness,publicServices=[],page='overview',filter='all',search='',mode=new URLSearchParams(location.search).get('signup')==='1'?'signup':'login',demo;
 const isPilot=new URLSearchParams(location.search).get('demo')==='frt'; const demoKey=isPilot?'kaplaflow-v04-frt':'kaplaflow-v04';
 const columns='id,name,slug,phone,privacy_url,published,brand_accent,brand_tagline,brand_intro', brand=()=>KF_UI.logo();
 const defaults=[{id:'a',name:'PPF Ön Paket',price:24000,active:true},{id:'b',name:'PPF Komple Araç',price:65000,active:true},{id:'c',name:'Seramik Kaplama',price:12000,active:true},{id:'d',name:'Detaylı Temizlik',price:4500,active:true}];
