@@ -1,0 +1,6 @@
+# KaplaFlow v1.9 — Flow Control
+Production migration kf_v19_flow_control applied, followed by null authorization guard hardening. This file records the consolidated schema. Do not rerun on production.
+- Owner-only support tickets with admin replies, statuses and message history. Admin alone closes tickets, closed tickets cannot receive replies. Limits: 10 tickets/day/business, 100 messages/day/ticket, 20 tickets/page, 50 messages per thread fetch.
+- Admin announcements shown to authenticated users in the owner support view. Maximum 30 stored announcements, including hidden ones; no automatic notifications or deletion in this version.
+- Owner JSON export uses existing RLS and owned lead IDs. Includes business, services, leads, inspections, finance, recover and portfolio records, not photo bytes, support history, complete system backup or restore. Multiple queries are not a transaction-consistent snapshot. Contains personal data; keep secure. Demo export stays local.
+- SQL rollback tests passed: owner/admin thread, cross-tenant and null authorization denial, closure, announcement visibility, anonymous denial. JS syntax checked. Actual browser interaction, download and live deployment not verified. No paid service added or real announcements sent.
