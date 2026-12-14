@@ -1,0 +1,17 @@
+# KaplaFlow v1.6 — Launch preparation (not production certification)
+## Delivered
+- Noir marketing refreshed from quotation-only messaging to actual workflow: six module cards, manual intake, honest pilot state, no invented testimonials or guarantees. Existing logo preserved.
+- Guided independent demo with seven direct steps. Demo-only view parameter accepts only own nav keys; invalid and prototype names fall back to overview. No live authentication bypass, no public customer data copied.
+- Code-level smoke test using actual JS sources and mocked browser globals passed for seven linked routes, two invalid routes, navigation active states, and profit calculation. No live browser or visual test performed.
+- Supabase kf-quote reported ACTIVE, verify_jwt=false as required for its public challenge endpoint. This does not prove secret configuration, CAPTCHA verification, CORS or database writes work. Frontend site key remains empty. No backend migration or secret changes made.
+## Launch gate — platform owner
+1. Cloudflare dashboard > Turnstile > Add widget: KaplaFlow, Rest of World, hostname kaplaflow.gnd4gmc5zv.workers.dev, Managed mode. Use Free plan.
+2. Copy only public sitekey to site/config.js. Keep secret out of git/chat. In Supabase Edge Function secrets set KF_TURNSTILE_SECRET, KF_ALLOWED_ORIGINS=https://kaplaflow.gnd4gmc5zv.workers.dev, KF_RATE_SECRET (independently generated cryptographically random secret). Never use a test key in production.
+3. Verify Cloudflare deployment of the main commit. Confirm origin/hostname/action check; no public requests accepted without valid CAPTCHA. Test synthetic data only.
+4. With a dedicated test account, verify successful valid web lead and rejection of missing/expired token, unpublished business and invalid fields; verify duplicate/rate limits with controlled synthetic attempts, not load testing.
+5. Confirm mobile and desktop actual browser navigation, manual lead, recover history, intake photo upload/delete, plan/actual finance, portfolio publish and withdrawal including signed-link expiration, logout/account separation. Remove synthetic data by supported UI/storage API. No real customer data until privacy notices and permissions are reviewed.
+6. Assess free-tier quotas, backup/export and support expectations before actual pilot. No guarantee of unlimited free production.
+Official references: https://developers.cloudflare.com/turnstile/get-started/widget-management/dashboard/ and https://developers.cloudflare.com/turnstile/plans/
+## Pilot proposal (not published commercial terms)
+Start with one consenting workshop for 14 days, no subscription charge during the test. Invite owner to a 15-minute demo; use independent demo, not a claim of existing partnership. After launch gate, introduce live workspace only with their approval. Record anonymized baseline and pilot outcomes: number of tracked enquiries, follow-ups completed, intake completion rate, cost records completed, time to create a quote, owner feedback. Compare with prior manual process; avoid causal claims from one pilot. Agree on exit, data export and deletion/support terms. No automated outreach or payments.
+After pilot, test one monthly per-workspace subscription hypothesis (e.g. 499–999 TRY/month) in interviews; not a published price, market estimate or active payment plan. Avoid lifetime/unlimited usage promises; validate actual infrastructure and support costs first.
